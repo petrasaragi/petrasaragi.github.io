@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petra Saragi — GitHub Portfolio Dashboard</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: rgba(22, 27, 34, 0.78);
+      --surface-hover: rgba(33, 38, 45, 0.9);
+      --border: rgba(48, 54, 61, 0.85);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --green: #3fb950;
+      --cyan: #39c5cf;
+      --amber: #d29922;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      --hm-0: #161b22;
+      --hm-1: #0e4429;
+      --hm-2: #006d32;
+      --hm-3: #26a641;
+      --hm-4: #39d353;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-hover: rgba(243, 244, 246, 0.95);
+      --border: rgba(208, 215, 222, 0.9);
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --green: #1a7f37;
+      --cyan: #0598a6;
+      --amber: #9a6700;
+      --shadow: 0 8px 24px rgba(140, 149, 159, 0.2);
+      --hm-0: #ebedf0;
+      --hm-1: #9be9a8;
+      --hm-2: #40c463;
+      --hm-3: #30a14e;
+      --hm-4: #216e39;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    #circuit-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+
+    .controls { display: flex; gap: 8px; }
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(57, 197, 207, 0.25);
+      background: linear-gradient(135deg, #161b22, #1f6feb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero h1 { font-size: 1.9rem; margin-bottom: 4px; }
+    .subtitle { color: var(--cyan); font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+    .bio { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; max-width: 720px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      cursor: pointer;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Heatmap */
+    .heatmap-wrap { overflow-x: auto; padding-bottom: 6px; }
+    .heatmap {
+      display: grid;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-flow: column;
+      grid-auto-columns: 13px;
+      gap: 4px;
+    }
+    .hm-cell { border-radius: 3px; background: var(--hm-0); }
+    .hm-1 { background: var(--hm-1); }
+    .hm-2 { background: var(--hm-2); }
+    .hm-3 { background: var(--hm-3); }
+    .hm-4 { background: var(--hm-4); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+    .item-card {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .item-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .item-card h3 { font-size: 1.02rem; }
+    .item-meta { font-size: 0.82rem; color: var(--muted); }
+    .item-desc { font-size: 0.88rem; color: var(--muted); flex: 1; }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(57, 197, 207, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(57, 197, 207, 0.35);
+    }
+
+    /* Timeline (Org) */
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .timeline-item {
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-hover);
+      border-radius: 0 10px 10px 0;
+    }
+    .timeline-item h3 { font-size: 1rem; margin-bottom: 2px; }
+    .timeline-item span { font-size: 0.82rem; color: var(--cyan); font-weight: 600; }
+
+    /* Connect */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .connect-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .connect-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .connect-link small { display: block; color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .tag-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="circuit-bg"></canvas>
+
+  <div class="container">
+    <header>
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>petrasaragi.github.io</span>
+      </a>
+      <nav>
+        <a href="#projects">Projects & Labs</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#organization">Organization</a>
+        <a href="#connect">Connect</a>
+      </nav>
+      <div class="controls">
+        <button class="btn" id="toggle-circuit" title="Pause/Play Circuit">⏸ Circuit</button>
+        <button class="btn" id="toggle-theme" title="Toggle Dark/Light Mode">🌙 Theme</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="card hero">
+      <div class="avatar">PS</div>
+      <div>
+        <h1>Petra Saragi</h1>
+        <div class="subtitle">13S24023 • S1 Teknik Elektro — Institut Teknologi Del</div>
+        <p class="bio">
+          Undergraduate Electrical Engineering student exploring Operating Systems, Computer Networks,
+          Signals & Systems, Cloud Foundations, and Generative AI. Building clean simulations, Linux C labs,
+          and network topologies.
+        </p>
+        <div class="tag-row">
+          <span class="tag">C / Linux Ubuntu</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">AWS Cloud & GenAI</span>
+          <span class="tag">Signals & Systems</span>
+          <span class="tag">SQL Server</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity Heatmap -->
+    <section class="card">
+      <div class="section-title">
+        <span>Contribution & Lab Activity Heatmap (2026)</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Less → More</span>
+      </div>
+      <div class="heatmap-wrap">
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+    </section>
+
+    <!-- Projects & Engineering Labs -->
+    <section id="projects" class="card">
+      <div class="section-title">
+        <span>Projects & Engineering Labs</span>
+        <div class="filters" id="project-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="os">Operating Systems</button>
+          <button class="filter-btn" data-filter="network">Computer Networks</button>
+          <button class="filter-btn" data-filter="signal">Signals & Systems</button>
+        </div>
+      </div>
+      <div class="grid-3" id="projects-grid">
+        <article class="item-card" data-category="os">
+          <span class="badge">Operating Systems</span>
+          <h3>Linux C Process & Concurrency Labs</h3>
+          <p class="item-desc">Praktikum pemrograman C di Linux Ubuntu: <code>fork</code>, <code>wait</code>, <code>pthread</code>, semaphore, mutex, conditional variables, serta IPC (pipe & <code>mmap</code>).</p>
+          <div class="item-meta">Tools: GCC, GNU Nano, VirtualBox Ubuntu</div>
+        </article>
+        <article class="item-card" data-category="network">
+          <span class="badge">Computer Networks</span>
+          <h3>VLSM, VLAN & Routing Topologies</h3>
+          <p class="item-desc">Perancangan pengalamatan IPv4 VLSM, konfigurasi VLAN & trunking, serta routing statis, default, RIPv2, dan OSPF.</p>
+          <div class="item-meta">Tools: Cisco Packet Tracer</div>
+        </article>
+        <article class="item-card" data-category="signal">
+          <span class="badge">Signals & Systems</span>
+          <h3>Signals & Systems Technical Reports</h3>
+          <p class="item-desc">Analisis dan laporan praktikum sistem dan sinyal, pemodelan respons sistem, serta evaluasi berbasis lab.</p>
+          <div class="item-meta">Focus: System Modeling & Lab Analysis</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates (ONLY the 4 attached certificates) -->
+    <section id="certificates" class="card">
+      <div class="section-title">
+        <span>Certifications & Credentials (4)</span>
+      </div>
+      <div class="grid-2">
+        <article class="item-card">
+          <span class="badge">Cloud</span>
+          <h3>AWS Academy Graduate - Cloud Foundations - Training Badge</h3>
+          <div class="item-meta">AWS Academy • 20 hours • Issued Oct 19, 2026</div>
+          <p class="item-desc">Sertifikat penyelesaian kursus AWS Academy Cloud Foundations.</p>
+          <div>
+            <a class="btn btn-primary" href="https://www.credly.com/go/2V2ue3jS" target="_blank" rel="noopener">Verify on Credly ↗</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <span class="badge">AI</span>
+          <h3>AWS Academy Graduate - Generative AI Foundations - Training Badge</h3>
+          <div class="item-meta">AWS Academy • 12 Hours • Issued Sep 28, 2026</div>
+          <p class="item-desc">Sertifikat penyelesaian kursus AWS Academy Generative AI Foundations.</p>
+          <div>
+            <a class="btn btn-primary" href="https://www.credly.com/badges/f44ea6e0-6e29-4810-a2e9-b08d24938815" target="_blank" rel="noopener">Verify on Credly ↗</a>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <span class="badge">Automation</span>
+          <h3>Automation Webinar: UiPath x IOH</h3>
+          <div class="item-meta">Institut Teknologi Del • ONE Indonesia • UiPath • IOH • May 13, 2026</div>
+          <p class="item-desc">Certificate of Participation — No: <code>7224/ONE-WEBINAR-SERTIF/V/2026</code></p>
+        </article>
+
+        <article class="item-card">
+          <span class="badge">Seminar</span>
+          <h3>Seminar: "Artificial Intelligence & Christian Faith"</h3>
+          <div class="item-meta">Institut Teknologi Del & PT. Epsindo Prima Solusi • Nov 21, 2026</div>
+          <p class="item-desc">Participant Seminar (Kecerdasan Buatan & Iman Kristen) — Gedung Serba Guna (GSG) Yayasan Del, Laguboti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Organization & Campus Experience -->
+    <section id="organization" class="card">
+      <div class="section-title">
+        <span>Organization & Campus Experience</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Himpunan Mahasiswa Teknik Elektro (HME)</h3>
+          <span>2024</span>
+          <p class="item-desc">Menjadi bagian dari Himpunan Mahasiswa Teknik Elektro (HME) pada tahun 2024.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Panitia Kaderisasi HME 2026</h3>
+          <span>2026</span>
+          <p class="item-desc">Menjadi panitia kaderisasi HME 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Connect & Collaborate -->
+    <section id="connect" class="card">
+      <div class="section-title">
+        <span>Let's Connect & Collaborate</span>
+      </div>
+      <div class="connect-grid">
+        <a class="connect-link" href="https://github.com/petrasaragi" target="_blank" rel="noopener">
+          <div>
+            <strong>GitHub</strong>
+            <small>github.com/petrasaragi</small>
+          </div>
+        </a>
+        <a class="connect-link" href="https://www.linkedin.com/in/petra-saragi-39865a441" target="_blank" rel="noopener">
+          <div>
+            <strong>LinkedIn</strong>
+            <small>petra-saragi-39865a441</small>
+          </div>
+        </a>
+        <a class="connect-link" href="mailto:petrasaragi688@gmail.com">
+          <div>
+            <strong>Email</strong>
+            <small>petrasaragi688@gmail.com</small>
+          </div>
+        </a>
+        <!-- Ganti href di bawah dengan link Instagram aslimu nanti -->
+        <a class="connect-link" href="https://www.linkedin.com/in/petra-saragi-39865a441" target="_blank" rel="noopener">
+          <div>
+            <strong>Instagram</strong>
+            <small>Update dengan URL Instagram</small>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Petra Saragi • Built for GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const html = document.documentElement;
+    const themeBtn = document.getElementById("toggle-theme");
+    themeBtn.addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "🌙 Theme" : "☀️ Theme";
+    });
+
+    // Build 2026 Contribution Heatmap (visual simulation)
+    const hm = document.getElementById("heatmap");
+    const levels = [0, 0, 1, 1, 2, 2, 3, 4];
+    for (let i = 0; i < 52 * 7; i++) {
+      const cell = document.createElement("div");
+      const lvl = levels[Math.floor(Math.random() * levels.length)];
+      cell.className = "hm-cell" + (lvl ? ` hm-${lvl}` : "");
+      hm.appendChild(cell);
+    }
+
+    // Project Filters
+    const filterBtns = document.querySelectorAll("#project-filters .filter-btn");
+    const projectCards = document.querySelectorAll("#projects-grid .item-card");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Animated Electrical Circuit Background (PCB Canvas)
+    const canvas = document.getElementById("circuit-bg");
+    const ctx = canvas.getContext("2d");
+    let animRunning = true;
+    let traces = [];
+    let w, h;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      initTraces();
+    }
+
+    function initTraces() {
+      traces = [];
+      const count = Math.min(34, Math.floor(w / 42));
+      for (let i = 0; i < count; i++) {
+        const horiz = Math.random() > 0.45;
+        traces.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 120 + Math.random() * 260,
+          horiz,
+          speed: 0.7 + Math.random() * 1.4,
+          progress: Math.random(),
+          color: ["#39c5cf", "#3fb950", "#d29922"][i % 3]
+        });
+      }
+    }
+
+    function drawCircuit() {
+      ctx.clearRect(0, 0, w, h);
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const lineBase = isDark ? "rgba(88, 166, 255, 0.08)" : "rgba(9, 105, 218, 0.08)";
+
+      traces.forEach(t => {
+        const x2 = t.horiz ? t.x + t.len : t.x;
+        const y2 = t.horiz ? t.y : t.y + t.len;
+
+        ctx.strokeStyle = lineBase;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(t.x, t.y);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Via nodes
+        ctx.fillStyle = lineBase;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, 2.5, 0, Math.PI * 2);
+        ctx.arc(x2, y2, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Moving electrical pulse
+        const px = t.x + (x2 - t.x) * t.progress;
+        const py = t.y + (y2 - t.y) * t.progress;
+        ctx.fillStyle = t.color;
+        ctx.shadowColor = t.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (animRunning) {
+          t.progress += 0.004 * t.speed;
+          if (t.progress > 1) t.progress = 0;
+        }
+      });
+
+      requestAnimationFrame(drawCircuit);
+    }
+
+    document.getElementById("toggle-circuit").addEventListener("click", (e) => {
+      animRunning = !animRunning;
+      e.target.textContent = animRunning ? "⏸ Circuit" : "▶ Circuit";
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    drawCircuit();
+  </script>
+</body>
+</html>
